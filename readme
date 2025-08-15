@@ -1,66 +1,59 @@
-News Article Crawler and Classifier
-This project is a Python-based web crawler that scrapes news articles from multiple websites and classifies them into categories using a pre-trained Artificial Neural Network (ANN) model.
+# News Article Crawler and Classifier 📰
 
-How it Works
-The project consists of two main parts:
+This project is a Python-based web crawler that scrapes news articles from multiple websites and classifies them into categories using a pre-trained Artificial Neural Network (ANN) model. It avoids the long training times of complex models like BERT by using a simpler deep learning approach with pre-trained word embeddings.
 
-Crawling and Scraping: The crawler.py script navigates to the homepages of several news websites (Times of India, Hindustan Times, India Today, Deccan Herald, NDTV, and Indian Express). It uses Beautiful Soup to find and extract article URLs. It then scrapes the text content from each article. Specialized functions are used for each website to handle different HTML structures.
+---
 
-Classification: The scraped text is categorized using a pre-trained PyTorch ANN model. The model's weights and configuration are loaded from local files, eliminating the need for retraining. The classification process involves:
+## 🧐 How it Works
 
-Text Vectorization: Converting the article text into a numerical format by averaging pre-trained Word2Vec embeddings.
+The project pipeline is divided into two main stages:
 
-Prediction: Feeding the resulting vector into the ANN model to get a predicted category.
+### 🕸️ Crawling and Scraping
+The `crawler.py` script navigates to the homepages of several news websites, including **Times of India**, **Hindustan Times**, **India Today**, **Deccan Herald**, **NDTV**, and **Indian Express**. It uses the `Beautiful Soup` library to find and extract article URLs, and then scrapes the text content from each article. Specialized functions are used for each website to handle different HTML structures.
 
-Rule-based Filtering: A special rule is included to identify and categorize boilerplate "news desk" information as 'General/Metadata' to ensure a cleaner output.
+### 🧠 Classification
+The scraped text is categorized using a pre-trained PyTorch ANN model. The model's weights and configuration are loaded from local files, eliminating the need for retraining. The classification process involves:
+* **Text Vectorization**: Converting the article text into a numerical format by averaging pre-trained Word2Vec embeddings.
+* **Prediction**: Feeding the resulting vector into the ANN model to get a predicted category.
+* **Rule-based Filtering**: A special rule is included to identify and categorize boilerplate "news desk" information as `'General/Metadata'` to ensure a cleaner output.
 
-Getting Started
-Prerequisites
-Before running the script, ensure you have the following installed:
+---
 
-Python 3.x
+## 🚀 Getting Started
 
-Pip (Python package installer)
+### Prerequisites
 
-Installation
-Clone the repository or download the project files.
+To run this project, ensure you have the following installed on your system:
+* **Python 3.x**
+* **Pip** (Python package installer)
 
-Install the required Python libraries.
+### Installation
 
-Bash
+1.  Clone this repository or download all the project files.
+2.  Install the necessary Python libraries.
+    ```bash
+    pip install requests beautifulsoup4 torch gensim scikit-learn pandas numpy
+    ```
 
-pip install -r requirements.txt
-If you don't have a requirements.txt file, you can install the dependencies manually:
+### Model & Data Setup
 
-Bash
+This project requires a few external files to run the classification model locally.
 
-pip install requests beautifulsoup4 torch gensim scikit-learn pandas numpy
-Model & Data Setup
-This project relies on pre-trained model files and an external dataset.
+1.  **Download the Pre-trained Word2Vec Model**:
+    The model uses Google's pre-trained Word2Vec embeddings. Download the compressed file named `GoogleNews-vectors-negative300.bin.gz` from an online source, unzip it, and place the resulting `GoogleNews-vectors-negative300.bin` file in your project's root directory.
 
-Download the Pre-trained Word2Vec Model:
-The model uses Google's pre-trained Word2Vec embeddings. You need to download the file named GoogleNews-vectors-negative300.bin.
+2.  **Download Model Weights and Configuration**:
+    The trained model and its configuration must be placed in the project directory.
+    * `simple_ann_model_weights.pth`: The PyTorch model's saved parameters.
+    * `model_config.json`: A JSON file containing the model's architecture details.
 
-Search for "GoogleNews-vectors-negative300.bin.gz" and download it.
+3.  **Download the Training Data**:
+    The script needs the original training dataset to correctly map numerical labels back to category names. Download `News_Category_Dataset_v3.json` and place it in the project's root directory.
 
-Unzip the file and place GoogleNews-vectors-negative300.bin in the project's root directory.
+---
 
-Download Model Weights and Configuration:
-The trained model and its configuration must be placed in the project directory.
+## ▶️ How to Run
 
-simple_ann_model_weights.pth: The PyTorch model's saved parameters.
-
-model_config.json: A JSON file containing the model's architecture details.
-
-Download the Training Data:
-The script needs the original training dataset to correctly map numerical labels back to category names.
-
-Download News_Category_Dataset_v3.json and place it in the project's root directory.
-
-How to Run
 After setting up the prerequisites and downloading the necessary files, you can run the crawler from your terminal:
-
-Bash
-
+```bash
 python crawler.py
-The script will begin crawling the specified websites, scraping article content, and classifying it. Progress will be logged to the console.
